@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://noumansyan786-ux.github.io/ToolCalc/sitemap.xml
