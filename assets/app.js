@@ -10,6 +10,9 @@
     document.querySelectorAll('[data-ko-ph]').forEach(function(el){
       el.placeholder = lang==='en' ? el.getAttribute('data-en-ph') : el.getAttribute('data-ko-ph');
     });
+    document.querySelectorAll('[data-only-lang]').forEach(function(el){
+      el.hidden = el.getAttribute('data-only-lang')!==lang;
+    });
     document.querySelectorAll('.lang button').forEach(function(b){
       b.classList.toggle('on', b.getAttribute('data-lang')===lang);
     });
@@ -29,6 +32,9 @@
     var q=new URLSearchParams(location.search).get('lang');
     if(q==='en'||q==='ko')saved=q;
     apply(saved==='en'?'en':'ko');
+    document.querySelectorAll('[data-only-lang]').forEach(function(el){
+      el.hidden = el.getAttribute('data-only-lang')!==lang;
+    });
     document.querySelectorAll('.lang button').forEach(function(b){
       b.addEventListener('click',function(){apply(b.getAttribute('data-lang'));});
     });
